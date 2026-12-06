@@ -13,7 +13,7 @@
 | Runnable release & setup instructions | Ready locally | `README.md`, `.env.example`, `Dockerfile` |
 | Clean of credentials & real customer data | Verified locally | Removed hardcoded `adminKey`; `data/db.json` contains synthetic sample fixtures only |
 | Public GitHub repo URL | Ready (pushing to `anishanandhan/ShopLedger`) | https://github.com/anishanandhan/ShopLedger |
-| Live URL or GitHub Release tag | `[PENDING PUSH]` | https://github.com/anishanandhan/ShopLedger/releases/tag/v0.8.5 (or deploy via `Dockerfile`) |
+| Live URL or GitHub Release tag | Automated via `.github/workflows/release.yml` | https://github.com/anishanandhan/ShopLedger/releases/tag/v0.8.6 (or deploy via `render.yaml` / `Dockerfile`) |
 | `@codex review` PR / Codex artifacts | `[PENDING USER ACTION]` | Open a PR on GitHub and comment `@codex review` if Codex evidence is required |
 
 ## 2. Lifecycle Stages Executed
@@ -61,7 +61,7 @@
 If your submission requires OpenAI Codex-specific artifacts or a live public link, complete these steps after pushing this repository to GitHub:
 
 1. **Public Repository URL:** https://github.com/anishanandhan/ShopLedger
-2. **Release / Live URL:** https://github.com/anishanandhan/ShopLedger/releases/tag/v0.8.5 (or deployed URL)
+2. **Release / Live URL:** https://github.com/anishanandhan/ShopLedger/releases/tag/v0.8.6 (or deployed URL via `render.yaml`)
 3. **Pull Request with `@codex review`:**
    - Create a feature branch, open a PR on GitHub, and comment `@codex review` on the PR.
    - Link the PR URL here: `<PR_URL>`

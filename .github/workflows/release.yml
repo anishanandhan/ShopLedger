@@ -1,0 +1,51 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  publish-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.x
+
+      - name: Run test suite
+        run: npm test
+
+      - name: Package runnable release archive
+        run: |
+          tar --exclude='.git' --exclude='node_modules' -czf "shopledger-${GITHUB_REF_NAME}.tar.gz" .
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat <<'EOF' > release-notes.template.md
+          ## ShopLedger __TAG__
+
+          Runnable source release for ShopLedger (Node.js / Express POS, HSN GST invoicing, inventory reservation, and Khata credit ledger).
+
+          ### Quick Start
+          ```bash
+          tar -xzf shopledger-__TAG__.tar.gz
+          npm install
+          npm test
+          npm start
+          ```
+          Open `http://localhost:3000` in your browser. See `README.md` for Docker, Render (`render.yaml`), and environment variable details.
+          EOF
+          sed "s/__TAG__/${GITHUB_REF_NAME}/g" release-notes.template.md > release-notes.md
+          gh release create "$GITHUB_REF_NAME" "shopledger-${GITHUB_REF_NAME}.tar.gz" \
+            --title "ShopLedger ${GITHUB_REF_NAME}" \
+            --notes-file release-notes.md

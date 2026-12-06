@@ -16,6 +16,10 @@ var app = express();
 app.use(bodyParser.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
+app.get('/health', function (req, res) {
+  res.json({ status: 'ok' });
+});
+
 app.use('/api', productRoutes);
 app.use('/api', orderRoutes);
 app.use('/api', customerRoutes);
