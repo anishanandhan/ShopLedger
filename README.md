@@ -25,7 +25,7 @@ See [docs/architecture.svg](docs/architecture.svg) and [AGENTS.md](AGENTS.md) fo
 1. Clone the repository and enter the project directory:
 
    ```bash
-   git clone <YOUR_PUBLIC_GITHUB_REPO_URL>
+   git clone https://github.com/anishanandhan/ShopLedger.git
    cd ShopLedger
    ```
 
@@ -99,7 +99,7 @@ Test coverage includes:
 
 ```bash
 # 1. Push to your public GitHub repository
-git remote add origin https://github.com/<your-username>/<your-repo>.git
+git remote add origin https://github.com/anishanandhan/ShopLedger.git
 git push -u origin main
 
 # 2. Tag and create a runnable GitHub release
