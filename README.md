@@ -103,8 +103,8 @@ git remote add origin https://github.com/anishanandhan/ShopLedger.git
 git push -u origin main
 
 # 2. Tag and create a runnable GitHub release
-git tag v0.8.6
-git push origin v0.8.6
+git tag v0.8.7
+git push origin v0.8.7
 ```
 
 ## Deploying a Live URL (Render Blueprint)
